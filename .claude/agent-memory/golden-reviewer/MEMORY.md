@@ -1,0 +1,1 @@
+- [Recurring draft problems](recurring_draft_problems.md) — cross-year duplicate passages, filing-vs-fiscal year ambiguity, figure-stuffed gold answers; check each batch
