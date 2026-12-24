@@ -1,11 +1,11 @@
 ---
 name: recurring-draft-problems
-description: Failure patterns found in golden-dataset drafts (cross-year and cross-section duplicates, filing-vs-fiscal year, stuffed gold answers, false "unique" notes, forecasts restated as facts, cross-company boilerplate, AI-topic clustering); check every new batch
+description: Failure patterns found in golden-dataset drafts (cross-year and cross-section duplicates, filing-vs-fiscal year, stuffed gold answers, false or keyword-narrow "unique" notes, forecasts restated as facts, cross-company boilerplate, tautological/binary questions, topic clustering, cell coverage); check every new batch
 metadata:
   type: project
 ---
 
-Patterns found reviewing tier1_batch01 (2026-12-16) and tier1_batch02 (2026-12-17). The validator passes all of these, so they need a manual check on every batch.
+Patterns found reviewing tier1_batch01 (2026-12-16), tier1_batch02 (2026-12-17) and tier1_batch03 (2026-12-24). The validator passes all of these, so they need a manual check on every batch.
 
 1. **Text repeats near-verbatim across years AND across sections of the same filing.** Confirmed: GOOGL DMA sentence (FY2022/FY2023 risk_factors), META metaverse definition (FY2022/FY2023 risk_factors), MSFT "costs will reduce the operating margins" (FY2023 cloud only, FY2024 cloud and AI). Batch 2: META FY2023 announces the Feb 1 2024 dividend in BOTH mdna and risk_factors (draft cited only mdna); META FY2023 legal-basis/consent passage in both sections (risk_factors twice).
 **Why:** an item citing one cell is then answerable from another, so retrieval scoring marks a correct answer as a miss.
@@ -19,17 +19,23 @@ Patterns found reviewing tier1_batch01 (2026-12-16) and tier1_batch02 (2026-12-1
 4. **Gold answers stuffed with unrequested content**: exact figures (batch 1) and, in batch 2, extra qualitative facts (MSFT Pillar Two "no material impact", GOOGL AI Act GPAI requirements, GOOGL capex "in support of AI"). The judge sees `gold_answer`, not `notes`, so "supporting" extras become completeness requirements.
 **How to apply:** gold_answer = only what the question asks; extras go in notes. Flag any note that says "X is supporting, not scored" while X sits in gold_answer.
 
-5. **Leading questions** that state the direction of the answer. Rewrite so the scored fact isn't implied.
+5. **Leading questions** that state the direction of the answer. Rewrite so the scored fact isn't implied. Batch 3 variant: **tautological context**. q027 asked why Meta's reported revenue fell "even though it grew on a constant currency basis"; reported-below-constant-currency means FX by definition, so the question entailed the answer.
+**How to apply:** ask whether a model with zero retrieval could derive the gold from the question's own wording. If yes, drop the context clause and ask about the effect directly.
 
 6. **Open "how does X describe/characterize Y" questions** when Y recurs in the section. Use "define" or name the specific aspect.
 
 7. **Drafter notes make false uniqueness claims.** Batch 2 q018 note said GOOGL FY2022 had "no equivalent outlook sentence"; it has "expect to continue to invest in our technical infrastructure ... in particular in support of AI".
-**How to apply:** treat every negative claim in `notes` ("appears nowhere else", "FY2022 has no...") as unverified until an unfiltered search confirms it.
+Batch 3 q036: note said NOPAs appear "nowhere in MSFT FY2023", true for the keyword, but the scored fact ("transfer pricing" as the primary IRS issue) is in both MSFT FY2023 sections.
+**How to apply:** treat every negative claim in `notes` ("appears nowhere else", "FY2022 has no...") as unverified until an unfiltered search confirms it. Search the *scored answer's* words, not only the question's keyword.
 
 8. **Cross-company boilerplate makes the gold answer non-discriminating.** GOOGL FY2023 "AI technology and services are highly competitive, rapidly evolving, and require significant investment, including development and operational costs" matches MSFT FY2023 AND FY2024 risk_factors almost word for word. An answer grounded in the wrong company still matches gold, so only retrieval/citation scoring can catch it.
 **How to apply:** when the scored content also appears in another company's filing, steer the gold answer to a company-specific clause (e.g. GOOGL's "availability and pricing of third-party equipment and technical infrastructure").
 
 9. **AI-topic clustering.** Batch 2 had 3 of 12 items on AI regulation/AI market (plus 3 more AI-adjacent), the exact language behind the README's tracked cross-company retrieval miss. Correlated items overweight one failure mode in tier-1 scores.
-**How to apply:** count AI-regulation/AI-market items per tier; push drafters toward under-covered cells (META FY2022 and GOOGL FY2022 risk_factors had little coverage after batch 2).
+**How to apply:** count AI-regulation/AI-market items per tier; push drafters toward under-covered cells. Batch 3 had zero AI items and filled META/GOOGL FY2022 risk_factors. After batch 3 (36 items) the thin cells are MSFT FY2023 risk_factors (1 item) and GOOGL FY2023 mdna (2); MSFT FY2024 risk_factors already has 5. Batch 3 drifted to tax/regulatory enforcement instead (CMA, IRA, DMA, Irish DPC, IRS); watch that next.
+
+10. **Binary-direction questions are disguised yes/no.** Batch 3 q028 "How did Meta change the useful lives of its servers?" has two possible answers (extend/shorten) and industry priors favor "extended". Rewrite to score a non-binary detail (here, the effective quarters) and let the direction sit in the question.
+
+11. **Single filing-rounded figures as year discriminators are acceptable.** Batch 3 q030 (GOOGL international revenue ~51% FY2022 vs ~53% FY2023, near-identical surrounding text) was kept: one integer the filing itself states as "approximately", precedent q001, and the near-duplicate chunk makes it a real retrieval test. Still reject multi-figure or decimal-precision golds.
 
 Related: [[golden-review-process]]
