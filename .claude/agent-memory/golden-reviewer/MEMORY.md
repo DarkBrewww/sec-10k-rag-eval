@@ -1,1 +1,1 @@
-- [Recurring draft problems](recurring_draft_problems.md) — cross-year duplicate passages, filing-vs-fiscal year ambiguity, figure-stuffed gold answers; check each batch
+- [Recurring draft problems](recurring_draft_problems.md) — duplicates across years/sections, forecasts as facts, stuffed answers, false notes, cross-company boilerplate, AI clustering
