@@ -1,11 +1,11 @@
 ---
 name: recurring-draft-problems
-description: Failure patterns found in golden-dataset drafts (cross-year and cross-section duplicates, filing-vs-fiscal year, stuffed gold answers, false or keyword-narrow "unique" notes, forecasts restated as facts, cross-company boilerplate, tautological/binary questions, topic clustering, cell coverage); check every new batch
+description: Failure patterns found in golden-dataset drafts (cross-year and cross-section duplicates, filing-vs-fiscal year, stuffed gold answers, false or keyword-narrow "unique" notes, forecasts restated as facts, cross-company boilerplate, tautological/binary questions, topic clustering, cell coverage, wrong-period evidence quotes); check every new batch
 metadata:
   type: project
 ---
 
-Patterns found reviewing tier1_batch01 (2026-12-16), tier1_batch02 (2026-12-17) and tier1_batch03 (2026-12-24). The validator passes all of these, so they need a manual check on every batch.
+Patterns found reviewing tier1_batch01 (2026-12-16), tier1_batch02 (2026-12-17), tier1_batch03 (2026-12-24) and tier1_batch04 (2026-12-26). The validator passes all of these, so they need a manual check on every batch.
 
 1. **Text repeats near-verbatim across years AND across sections of the same filing.** Confirmed: GOOGL DMA sentence (FY2022/FY2023 risk_factors), META metaverse definition (FY2022/FY2023 risk_factors), MSFT "costs will reduce the operating margins" (FY2023 cloud only, FY2024 cloud and AI). Batch 2: META FY2023 announces the Feb 1 2024 dividend in BOTH mdna and risk_factors (draft cited only mdna); META FY2023 legal-basis/consent passage in both sections (risk_factors twice).
 **Why:** an item citing one cell is then answerable from another, so retrieval scoring marks a correct answer as a miss.
@@ -37,5 +37,14 @@ Batch 3 q036: note said NOPAs appear "nowhere in MSFT FY2023", true for the keyw
 10. **Binary-direction questions are disguised yes/no.** Batch 3 q028 "How did Meta change the useful lives of its servers?" has two possible answers (extend/shorten) and industry priors favor "extended". Rewrite to score a non-binary detail (here, the effective quarters) and let the direction sit in the question.
 
 11. **Single filing-rounded figures as year discriminators are acceptable.** Batch 3 q030 (GOOGL international revenue ~51% FY2022 vs ~53% FY2023, near-identical surrounding text) was kept: one integer the filing itself states as "approximately", precedent q001, and the near-duplicate chunk makes it a real retrieval test. Still reject multi-figure or decimal-precision golds.
+
+12. **Evidence quote from the wrong comparison period.** Batch 4 q040 asked about 2022 to 2023 but its second quote came from the next paragraph of the same section, which covers 2021 to 2022. The validator passes it because the quote is verbatim in the cited section. GOOGL FY2023 mdna restates the 2021-to-2022 change for "Google subscriptions, platforms, and devices" (renamed line) and for other cost of revenues.
+**How to apply:** read the sentence BEFORE every evidence quote that lacks its own dates, and confirm the period.
+
+13. **Notes that diagnose wrong answers ("an answer naming X was grounded in filing Y") are often overclaims.** Batch 4: AdMob and Pixel were blamed on GOOGL FY2022, but both also appear in GOOGL FY2023 mdna. Search X in the cited cell too.
+
+14. **"Or other activities that violate X such as A or B"** makes the earlier list items arguably X violations as well (batch 4 q038). Exclude them in the question, not just in notes the judge never sees.
+
+Batch 4 (reviewed 2026-12-26) added one item to MSFT FY2023 risk_factors and two to GOOGL FY2023 mdna, the thin cells named in item 9.
 
 Related: [[golden-review-process]]
