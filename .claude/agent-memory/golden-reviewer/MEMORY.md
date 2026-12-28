@@ -1,1 +1,1 @@
-- [Recurring draft problems](recurring_draft_problems.md) — cross-cell duplicates, forecasts as facts, stuffed answers, narrow notes, tautological/binary Qs, clustering, thin cells
+- [Recurring draft problems](recurring_draft_problems.md) — cross-cell duplicates, forecasts as facts, stuffed answers, narrow notes, tautological/binary Qs, clustering, thin cells, wrong-period quotes
