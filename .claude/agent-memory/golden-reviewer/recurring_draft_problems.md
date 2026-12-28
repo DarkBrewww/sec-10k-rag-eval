@@ -47,4 +47,19 @@ Batch 3 q036: note said NOPAs appear "nowhere in MSFT FY2023", true for the keyw
 
 Batch 4 (reviewed 2026-12-26) added one item to MSFT FY2023 risk_factors and two to GOOGL FY2023 mdna, the thin cells named in item 9.
 
+## Tier 4 (abstention) patterns
+
+First seen in tier4_batch01 (q041-q050, reviewed 2026-12-28; 9 accept, 1 notes-only revise, no answerable items found).
+
+15. **"A search for X finds nothing" can be false for short acronyms.** `corpus_search` is a case-insensitive substring match, so 'AWS' returns 386 hits inside "laws"/"flaws". The absence was real, the note was not reproducible.
+**How to apply:** rerun every search term named in a note with the actual tool. For acronyms the note should cite `--regex "\bAWS\b"`.
+
+16. **Extraction splits words ("T able of Contents", "aver age"), so a zero-hit search is weak proof of absence.** Strip all whitespace from the section text and search again before accepting a 4a/4c item. (Batch 1: still zero for Waymo, Threads, Nvidia, Amazon, quantum, interview.)
+
+17. **Tier 4 distractor notes name one cell when the text is in two or more** (GOOGL "Other Bets ... transportation" and "continue hiring talented employees" are in FY2022 and FY2023; GPU text is in MSFT mdna as well as risk_factors). True but incomplete, so treated as an optional note fix, not a revise.
+
+18. **Correlated 4b templates.** All three batch-1 4b items were "What drove ... change/growth", two of them "from 2023 to 2024", all MD&A. Push later 4b items to risk_factors and to mixed questions where one half is answerable (README's Microsoft and Meta FY2024 example), the hardest abstention case.
+
+**How to apply for 4c premises:** the raw 10-Ks are in data/raw, so check whether the topic exists outside Items 1A and 7.
+
 Related: [[golden-review-process]]
