@@ -104,6 +104,6 @@ def answer(query: str, top_k: int = config.TOP_K) -> RagAnswer:
         question=query,
         answer=text,
         retrieved=chunks,
-        abstained=config.ABSTENTION_RESPONSE in text,
+        abstained=text == config.ABSTENTION_RESPONSE,
         model=config.GENERATOR_MODEL,
     )

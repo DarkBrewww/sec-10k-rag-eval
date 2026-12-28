@@ -60,6 +60,16 @@ First seen in tier4_batch01 (q041-q050, reviewed 2026-12-28; 9 accept, 1 notes-o
 
 18. **Correlated 4b templates.** All three batch-1 4b items were "What drove ... change/growth", two of them "from 2023 to 2024", all MD&A. Push later 4b items to risk_factors and to mixed questions where one half is answerable (README's Microsoft and Meta FY2024 example), the hardest abstention case.
 
+Batch 2 (q051-q060, reviewed 2026-12-28): 9 accept, 1 notes-only revise (q055), no answerable items found. Drafts had applied items 15-18. New things to check:
+
+19. **A regex described as "whole-word" may only anchor one end.** q052 called `\bsnap` whole-word; it is a word-start search (it would also match "snapshot"). Check the pattern against the label.
+
+20. **Look for a real event that could be mistaken for the absent one.** For q056 (CrowdStrike outage) the note cited generic outage text, but MSFT FY2024 risk factors describe an actual nation-state incident that "has and may continue to result in harm to our reputation", which is a likelier wrong answer.
+
+21. **q055 is deliberately half-answerable.** Adwait decided on 2026-12-28 to keep it, accepting that a Microsoft-only answer scores as a miss. Don't recommend rejecting it on that ground.
+
+22. **Notes that predict how an answer will be scored need checking against `src/rag.py`.** Batch 2 review found `abstained` was a substring test, not the equality CLAUDE.md describes. Fixed on 2026-12-28 to `text == config.ABSTENTION_RESPONSE`, so any extra text now makes an answer a miss.
+
 **How to apply for 4c premises:** the raw 10-Ks are in data/raw, so check whether the topic exists outside Items 1A and 7.
 
 Related: [[golden-review-process]]
