@@ -92,8 +92,8 @@ rather than silently scoring as a retrieval failure.
 ## Workflow: drafts → review → dataset
 
 Items are written in batches into `drafts/`, reviewed by a human, and only then
-moved into `questions.jsonl`. Tiers 1 and 4 are drafted with tooling assistance
-and every draft carries `evidence`; tiers 2 and 3 are written by hand.
+moved into `questions.jsonl`. All four tiers are drafted with tooling assistance,
+and every tier 1-3 draft carries `evidence`.
 
 ```bash
 python -m scripts.validate_golden --path data/golden/drafts/tier1_batch01.jsonl

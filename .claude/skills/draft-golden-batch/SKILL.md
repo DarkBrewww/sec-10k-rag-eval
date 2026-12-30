@@ -12,7 +12,7 @@ Existing drafts:
 
 Follow `.claude/rules/golden-dataset.md` and the schema in `data/golden/README.md`.
 
-1. If the tier is 2 or 3, stop: those are written by hand. Offer to help Adwait search the corpus for material instead.
+1. If the tier is 2 or 3, draft only if Adwait explicitly asked for that tier; otherwise stop and offer to search the corpus for material. Tier 2 answers must join separate passages from one filing, tier 3 answers must need two or more filings, and both need `evidence` for every part of the answer.
 2. Find the highest `id` across `data/golden/questions.jsonl` and every file in `data/golden/drafts/`, and continue from it.
 3. Default batch size is 10 to 12 items. Spread them across companies, fiscal years and sections unless a focus was given, and avoid topics earlier batches already cover.
 4. For each tier 1 item: find the passage with `python -m scripts.corpus_search` (filter by `--company`, `--year`, `--section`). Write the question from the passage, then a 1 to 3 sentence `gold_answer` that follows from it, and copy the exact supporting text into `evidence`. Prefer qualitative or rounded claims over exact figures.
