@@ -1,6 +1,6 @@
 ---
 name: recurring-draft-problems
-description: Failure patterns found in golden-dataset drafts (cross-year and cross-section duplicates, filing-vs-fiscal year, stuffed gold answers, false or keyword-narrow "unique" notes, forecasts restated as facts, cross-company boilerplate, tautological/binary questions, topic clustering, cell coverage, wrong-period evidence quotes); check every new batch
+description: Failure patterns found in golden-dataset drafts (tier 2 incomplete golds and inferred links, cross-year and cross-section duplicates, filing-vs-fiscal year, stuffed gold answers, false or keyword-narrow "unique" notes, forecasts restated as facts, cross-company boilerplate, tautological/binary questions, topic clustering, cell coverage, wrong-period evidence quotes); check every new batch
 metadata:
   type: project
 ---
@@ -71,5 +71,20 @@ Batch 2 (q051-q060, reviewed 2026-12-28): 9 accept, 1 notes-only revise (q055), 
 22. **Notes that predict how an answer will be scored need checking against `src/rag.py`.** Batch 2 review found `abstained` was a substring test, not the equality CLAUDE.md describes. Fixed on 2026-12-28 to `text == config.ABSTENTION_RESPONSE`, so any extra text now makes an answer a miss.
 
 **How to apply for 4c premises:** the raw 10-Ks are in data/raw, so check whether the topic exists outside Items 1A and 7.
+
+## Tier 2 (synthesis) patterns
+
+First seen in tier2_batch01 (q061-q066, reviewed 2026-12-30; 1 accept, 4 revise, 1 reject). The items were already in questions.jsonl when the review finished, so check whether the revisions were applied before citing them as precedent.
+
+23. **Gold answer picks two points from a longer list.** "What could hurt...", "what risks..." and "what does X say about Y" questions had golds covering only the passages the drafter joined (q065 left out four or more hardware cost risks; q063 left out the filing's positive Reels statement; q066 left out Zuckerberg's control as CEO).
+**How to apply:** search the whole section for the topic and list every point, then either narrow the question to the joined points or widen the gold.
+
+24. **The joining sentence is the drafter's inference.** q061 "hid weaker underlying results" is not in the filing; q066 merged "carry the risk of serious injury and death" and "unavailable for any reason" into one causal claim.
+**How to apply:** check connective claims separately from the quoted halves.
+
+25. **A coarser summary passage answers the question at a different granularity.** q062 asked for "categories"; the GOOGL FY2023 overview says just "cost of revenues" and "operating expenses". Q061's bare "gross margin percentage" is covered by one company-level chunk (with Microsoft Cloud instead of the gold's Intelligent Cloud).
+**How to apply:** read the executive overview and the summary results for each tier 2 MD&A item. Run `src.index.chunk_text` (in .venv) to see which chunks hold each evidence quote; it costs nothing.
+
+26. **GOOGL mdna repeats the risk-factor line "pressures on pricing and higher cost of sales"** in FY2022 and FY2023, so an item on it has four candidate cells.
 
 Related: [[golden-review-process]]
