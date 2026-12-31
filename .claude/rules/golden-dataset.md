@@ -8,7 +8,7 @@ The golden set is the measuring instrument for every metric the harness reports.
 
 - Write new items only into `data/golden/drafts/tier<N>_batch<NN>.jsonl`. Moving items into `questions.jsonl` needs Adwait's explicit say-so that the batch passed review.
 - Source questions from the extracted text with `python -m scripts.corpus_search`, never from `scripts.ask` or the retriever. A dataset picked by the retriever inherits its blind spots and inflates recall.
-- Tiers 1 and 4 can be drafted with tooling. Tiers 2 and 3 are written by hand; don't draft them unless asked.
+- All tiers can be drafted with tooling and need human review. Don't draft tier 2 or 3 unless asked.
 - Every drafted item carries `evidence`: verbatim passages copied from the section text, never paraphrased. The validator checks them word for word.
 - `gold_sources` must name cells that exist: MSFT FY2023/FY2024, GOOGL and META FY2022/FY2023. Three-way comparisons anchor on FY2023.
 - Abstaining items (tier 4) have `expected_behavior: "abstain"`, empty `gold_sources`, and `gold_answer` equal to `config.ABSTENTION_RESPONSE` exactly.

@@ -1,1 +1,1 @@
-- [Recurring draft problems](recurring_draft_problems.md) — cross-cell duplicates, forecasts as facts, stuffed answers, narrow notes, tautological/binary Qs, clustering, thin cells, wrong-period quotes; tier 4: acronym searches, split words, 4b templates
+- [Recurring draft problems](recurring_draft_problems.md) — cross-cell duplicates, forecasts as facts, stuffed answers, narrow notes, tautological/binary Qs, clustering, thin cells, wrong-period quotes; tier 4: acronym searches, split words, 4b templates; tier 2: partial golds, inferred links
